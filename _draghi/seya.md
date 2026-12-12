@@ -3,10 +3,11 @@ nome: Seya
 sesso: Femmina
 tipo: Cuore dark
 colore: Viola e rosso
-tinta: "#1f4f7a"
+tinta: "#b07cc2"
 paure: Cadere dall'alto.
 reazione_paura: Morde e si agita.
 felicita: Stare nel suo letto.
-particolarita: Cuore sulla coda che gira, drago di san Valentino, può fare innamorare.
+particolarita: Ha un cuore sulla coda che gira. È il drago di san Valentino e può fare innamorare.
 cibo: Polvere di stelle.
+foto: /assets/img/draghi/seya.jpg
 ---

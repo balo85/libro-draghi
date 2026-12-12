@@ -3,10 +3,11 @@ nome: Blueberry
 sesso: Maschio
 tipo: Farfalla
 colore: Verde petrolio traslucido
-tinta: "#1f4f7a"
-paure: Acqua, draghi marini, foto strane.
+tinta: "#1a756c"
+paure: L'acqua, i draghi marini e le foto strane.
 reazione_paura: Vola via.
-felicita: Volare, nuvole, sole.
-particolarita: Gli piace Demetra, ha le ali a differenza di tutti gli altri draghi, gli piacciono i colori accesi.
+felicita: Volare, le nuvole ed il Sole.
+particolarita: A differenza di tutti gli altri draghi ha le ali, gli piacciono i colori accesi.
 cibo: Nettare.
+foto: /assets/img/draghi/blueberry.jpg
 ---

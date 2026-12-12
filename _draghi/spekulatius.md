@@ -3,10 +3,11 @@ nome: Spekulatius
 sesso: Maschio
 tipo: Biscotto
 colore: Zenzero, bianco, viola, blu
-tinta: "#1f4f7a"
-paure: Essere mangiato.
+tinta: "#8c6f4d"
+paure: Ha paura di essere mangiato.
 reazione_paura: Si dimena finché non lo lasci.
-felicita: Clarity, la sua fidanzata.
-particolarita: Profumo intenso, drago di natale, fratello di Ginger.
+felicita: Stare con Clarity, la sua fidanzata.
+particolarita: Ha un profumo intenso. È un drago di Natale, ed è il fratello di Ginger.
 cibo: Noccioli di pesca.
+foto: /assets/img/draghi/spekulatius.jpg
 ---

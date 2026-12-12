@@ -3,10 +3,11 @@ nome: Wang
 sesso: Maschio
 tipo: Bao
 colore: Bao
-tinta: "#1f4f7a"
-paure: Wasabi, .
+tinta: "#d9bb96"
+paure: Wasabi.
 reazione_paura: Lancia mini-gyoza dalla coda per allontanarti.
-felicita: Bagno nella salsa di soglia calda.
-particolarita: Piccolo bao nella coda infinito, baffetti cuttabilissimi, corpo fatto di bao, cuore d’oro.
+felicita: Fare il bagno nella salsa di soia calda.
+particolarita: Ha un piccolo bao nella coda infinito, dei baffetti cuttabilissimi. Il suo corpo è fatto di bao ed ha un cuore d’oro.
 cibo: Salsa di soia.
+foto: /assets/img/draghi/wang.jpg
 ---
