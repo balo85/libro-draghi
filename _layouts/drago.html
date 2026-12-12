@@ -1,0 +1,56 @@
+---
+layout: default
+---
+{% assign iniziale = page.sesso | downcase | slice: 0 %}
+{% if iniziale == "f" %}{% assign lo = "la" %}{% else %}{% assign lo = "lo" %}{% endif %}
+{% assign foto = page.foto | default: '/assets/img/drago-segnaposto.svg' %}
+{% unless foto contains '://' %}{% assign foto = foto | relative_url %}{% endunless %}
+
+<article class="pergamena" style="--tinta: {{ page.tinta | default: '#7a1f1a' }}">
+  <figure class="ritratto">
+    <img src="{{ foto }}" alt="Fotografia di {{ page.nome }}" onerror="this.onerror=null;this.src='{{ '/assets/img/drago-segnaposto.svg' | relative_url }}'">
+  </figure>
+
+  <div class="scheda">
+    <h1 class="titolo">{{ page.nome }}</h1>
+
+    <dl class="sigilli">
+      <div><dt>Sesso</dt><dd>{{ page.sesso }}</dd></div>
+      <div><dt>Tipo</dt><dd>{{ page.tipo }}</dd></div>
+      <div><dt>Colore</dt><dd>{{ page.colore }}</dd></div>
+    </dl>
+
+    <dl class="voci">
+      <div class="voce">
+        <dt>Paure</dt>
+        <dd>{{ page.paure | markdownify }}</dd>
+      </div>
+      <div class="voce">
+        <dt>Quando ha paura</dt>
+        <dd>{{ page.reazione_paura | markdownify }}</dd>
+      </div>
+      <div class="voce">
+        <dt>Cosa {{ lo }} rende felice</dt>
+        <dd>{{ page.felicita | markdownify }}</dd>
+      </div>
+      <div class="voce">
+        <dt>Una sua particolarità</dt>
+        <dd>{{ page.particolarita | markdownify }}</dd>
+      </div>
+      <div class="voce">
+        <dt>Cibo preferito</dt>
+        <dd>{{ page.cibo | markdownify }}</dd>
+      </div>
+    </dl>
+
+    {% if content != "" %}
+    <div class="racconto">{{ content }}</div>
+    {% endif %}
+  </div>
+</article>
+
+<nav class="sentiero" aria-label="Altri draghi">
+  {% if page.previous %}<a href="{{ page.previous.url | relative_url }}" rel="prev">‹ {{ page.previous.nome }}</a>{% else %}<span></span>{% endif %}
+  <a href="{{ '/' | relative_url }}">Tutti i draghi</a>
+  {% if page.next %}<a href="{{ page.next.url | relative_url }}" rel="next">{{ page.next.nome }} ›</a>{% else %}<span></span>{% endif %}
+</nav>

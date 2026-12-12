@@ -1,0 +1,29 @@
+---
+layout: default
+---
+{% assign draghi = site.draghi | sort: "nome" %}
+
+<section class="proemio">
+  <h1>{{ site.title }}</h1>
+  <p>Qui vivono {{ draghi.size }} draghi. Scegli uno stendardo per conoscerne le paure, le gioie e il cibo preferito.</p>
+</section>
+
+{% if draghi.size > 0 %}
+<ul class="schiera">
+  {% for drago in draghi %}
+  {% assign foto = drago.foto | default: '/assets/img/drago-segnaposto.svg' %}
+  {% unless foto contains '://' %}{% assign foto = foto | relative_url %}{% endunless %}
+  <li class="stendardo" style="--tinta: {{ drago.tinta | default: '#7a1f1a' }}">
+    <a href="{{ drago.url | relative_url }}">
+      <span class="drappo">
+        <img src="{{ foto }}" alt="" loading="lazy" onerror="this.onerror=null;this.src='{{ '/assets/img/drago-segnaposto.svg' | relative_url }}'">
+        <span class="nome">{{ drago.nome }}</span>
+        <span class="tipo">{{ drago.tipo }}</span>
+      </span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="vuoto">Il bestiario è ancora vuoto. Aggiungi il primo drago nella cartella <code>_draghi</code>.</p>
+{% endif %}

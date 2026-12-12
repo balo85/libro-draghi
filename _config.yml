@@ -1,0 +1,28 @@
+title: Il Bestiario dei Draghi
+description: La collezione di draghetti, ognuno con la sua storia.
+lang: it
+
+# Se il sito è su https://<utente>.github.io/<repository>/ metti qui "/<repository>".
+# Se il repository si chiama <utente>.github.io lascia vuoto.
+url: "https://balo85.github.io"
+baseurl: "/libro-draghi"
+
+markdown: kramdown
+
+collections:
+  draghi:
+    output: true
+    permalink: /draghi/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: draghi
+    values:
+      layout: drago
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - data.txt

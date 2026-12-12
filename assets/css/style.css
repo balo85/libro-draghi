@@ -1,0 +1,241 @@
+:root {
+  --notte: #0f1533;
+  --lapislazzuli: #1f2d66;
+  --oro: #d9ab3f;
+  --oro-chiaro: #f3d27a;
+  --pergamena: #ecdcb4;
+  --inchiostro: #2b1c10;
+  --sangue: #8e1f18;
+  --display: "Uncial Antiqua", "Palatino Linotype", serif;
+  --testo: "Alegreya", Georgia, serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { font-size: 112.5%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--testo);
+  line-height: 1.6;
+  color: var(--pergamena);
+  background:
+    radial-gradient(1px 1px at 12% 18%, #fff8 50%, transparent 51%),
+    radial-gradient(1px 1px at 67% 9%, #fff6 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 83% 34%, #fff7 50%, transparent 51%),
+    radial-gradient(1px 1px at 31% 61%, #fff5 50%, transparent 51%),
+    radial-gradient(1px 1px at 91% 77%, #fff6 50%, transparent 51%),
+    radial-gradient(ellipse at 50% -10%, var(--lapislazzuli), transparent 70%),
+    var(--notte);
+  background-size: 420px 420px, 420px 420px, 420px 420px, 420px 420px, 420px 420px, 100% 100%, 100% 100%;
+  background-attachment: fixed;
+}
+
+main { flex: 1; width: min(1180px, 100% - 2rem); margin: 0 auto; }
+
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--oro-chiaro); outline-offset: 4px; }
+
+.testata { padding: 1.2rem 1rem; text-align: center; }
+.marchio {
+  font-family: var(--display);
+  font-size: 1.1rem;
+  color: var(--oro);
+  text-decoration: none;
+}
+
+.piede {
+  text-align: center;
+  font-style: italic;
+  color: #ecdcb499;
+  padding: 2.5rem 1rem 2rem;
+}
+
+/* Home */
+
+.proemio { text-align: center; max-width: 40rem; margin: 2rem auto 3.5rem; }
+.proemio h1 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 7vw, 4.6rem);
+  line-height: 1.05;
+  margin: 0 0 1rem;
+  color: var(--oro-chiaro);
+  text-shadow: 0 2px 0 #7a5a14, 0 0 30px #d9ab3f55;
+}
+.proemio p { font-size: 1.15rem; margin: 0; }
+
+.schiera {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 3rem 2rem;
+}
+
+.stendardo a { display: block; text-decoration: none; position: relative; padding-top: 14px; }
+
+/* asta dorata */
+.stendardo a::before {
+  content: "";
+  position: absolute;
+  top: 0; left: -10px; right: -10px;
+  height: 10px;
+  border-radius: 5px;
+  background: linear-gradient(var(--oro-chiaro), var(--oro) 50%, #8a6416);
+  box-shadow: 0 3px 6px #0008;
+}
+
+.drappo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1.6rem 1rem 4.2rem;
+  background:
+    linear-gradient(#ffffff14, transparent 40%),
+    var(--tinta);
+  border-inline: 3px solid var(--oro);
+  clip-path: polygon(0 0, 100% 0, 100% 86%, 50% 100%, 0 86%);
+  transform-origin: top center;
+  transition: transform .35s ease;
+}
+
+.stendardo a:hover .drappo,
+.stendardo a:focus-visible .drappo { transform: rotate(-1.5deg); }
+
+.drappo img {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid var(--oro);
+  box-shadow: 0 0 0 3px var(--tinta), 0 0 0 5px var(--oro-chiaro);
+  background: var(--pergamena);
+}
+
+.drappo .nome {
+  font-family: var(--display);
+  font-size: 1.55rem;
+  line-height: 1.15;
+  margin-top: 1rem;
+  color: #fff6dc;
+  text-shadow: 0 2px 3px #0009;
+}
+
+.drappo .tipo { font-style: italic; color: #fff6dccc; }
+
+.vuoto { text-align: center; font-size: 1.15rem; }
+
+/* Scheda del drago */
+
+.pergamena {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 2.5rem;
+  align-items: start;
+  margin: 1rem auto 0;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  max-width: 1040px;
+  color: var(--inchiostro);
+  background:
+    radial-gradient(ellipse at 20% 10%, #fff5dc 0%, transparent 60%),
+    radial-gradient(ellipse at 90% 100%, #c9b07a 0%, transparent 55%),
+    var(--pergamena);
+  border-top: 10px solid var(--tinta);
+  box-shadow: 0 0 0 2px var(--oro), 0 0 0 8px var(--notte), 0 0 0 10px var(--oro), 0 25px 60px #000a;
+}
+
+.ritratto { margin: 0; position: sticky; top: 1.5rem; }
+.ritratto img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 6px double var(--oro);
+  outline: 2px solid var(--inchiostro);
+  outline-offset: 4px;
+  background: #d8c495;
+}
+
+.titolo {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 6vw, 3.8rem);
+  line-height: 1.05;
+  margin: 0 0 1.2rem;
+  color: var(--inchiostro);
+}
+.titolo::first-letter {
+  float: left;
+  font-size: 2.1em;
+  line-height: .85;
+  padding: .12em .14em .06em;
+  margin: .02em .12em 0 0;
+  color: var(--oro-chiaro);
+  background: var(--tinta);
+  border: 3px solid var(--oro);
+  text-shadow: 0 2px 0 #0007;
+}
+
+.sigilli {
+  clear: both;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem 1.8rem;
+  margin: 0 0 1.8rem;
+  padding: .8rem 0;
+  border-block: 2px solid var(--oro);
+}
+.sigilli div { display: flex; gap: .4rem; align-items: baseline; }
+.sigilli dt { font-style: italic; color: #6b5233; }
+.sigilli dt::after { content: ":"; }
+.sigilli dd { margin: 0; font-weight: 700; }
+
+.voci { margin: 0; display: grid; gap: 1.3rem; }
+.voce dt {
+  font-family: var(--display);
+  font-size: 1.25rem;
+  color: var(--sangue);
+  margin-bottom: .2rem;
+}
+.voce dd { margin: 0; max-width: 34em; }
+.voce dd p { margin: 0 0 .5em; }
+.voce dd p:last-child { margin-bottom: 0; }
+
+.racconto {
+  margin-top: 2rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid #6b523355;
+  font-style: italic;
+  max-width: 34em;
+}
+
+.sentiero {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 1040px;
+  margin: 2.5rem auto 0;
+}
+.sentiero a {
+  font-family: var(--display);
+  color: var(--oro-chiaro);
+  text-decoration: none;
+  padding: .4rem .2rem;
+}
+.sentiero a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 760px) {
+  .pergamena { grid-template-columns: 1fr; }
+  .ritratto { position: static; max-width: 420px; }
+  .sentiero { flex-wrap: wrap; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drappo { transition: none; }
+}
